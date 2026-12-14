@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchestMC | Resmi Minecraft Sunucu Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#14161D',
+                        cardbg: '#1C1F2A',
+                        cardhover: '#232735',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Temel koyu arka plan ve metin ayarları */
+        body {
+            background-color: #14161D;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Hero arka plan görseli ve altın ışıma katmanı */
+        .hero-banner {
+            background:
+                linear-gradient(180deg, rgba(20, 22, 29, 0.72) 0%, rgba(20, 22, 29, 0.55) 50%, rgba(20, 22, 29, 1) 100%),
+                radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.22) 0%, transparent 65%),
+                url('https://images.unsplash.com/photo-1627856014754-2907e2355d54?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 35%;
+        }
+
+        /* Discord butonu parlaması */
+        .discord-card-glow {
+            box-shadow: 0 0 25px rgba(88, 101, 242, 0.25);
+            transition: all 0.25s ease;
+        }
+        .discord-card-glow:hover {
+            box-shadow: 0 0 32px rgba(88, 101, 242, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* Altın amblem parlaması */
+        .gold-glow {
+            filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
+            transition: transform 0.3s ease;
+        }
+        .gold-glow:hover {
+            transform: scale(1.04);
+        }
+
+        /* Aktif üst menü sekmesi */
+        .nav-link-active {
+            background-color: rgba(245, 158, 11, 0.14);
+            color: #FBBF24 !important;
+            border-bottom: 2px solid #F59E0B;
+        }
+
+        /* Özel kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14161D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D3244;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-gray-900">
+
+    <!-- Bildirim (Toast) Alanı -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ÜST NAVİGASYON BAR & HERO ALANI                                    -->
+    <!-- ===================================================================== -->
+    <header class="hero-banner relative border-b border-white/5">
+        <!-- Üst Menü Çubuğu -->
+        <nav class="bg-[#14161D]/80 backdrop-blur-md border-b border-white/10 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Mobil Menü Butonu -->
+                    <div class="flex items-center md:hidden">
+                        <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-amber-400 p-2 rounded-lg focus:outline-none" aria-label="Menüyü Aç">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                        <span class="ml-2 font-display font-bold text-xl tracking-wider text-amber-400">ARCHESTMC</span>
+                    </div>
+
+                    <!-- Masaüstü Menü Linkleri -->
+                    <div class="hidden md:flex items-center space-x-1 lg:space-x-2 mx-auto">
+                        <button onclick="switchTab('anasayfa')" id="nav-anasayfa" class="nav-btn nav-link-active px-4 py-2.5 rounded-t-lg text-xs lg:text-sm font-bold tracking-wider uppercase text-gray-300 hover:text-amber-400 transition">
+                            <i class="fa-solid fa-house mr-1.5"></i>ANASAYFA
+                        </button>
+                        <button onclick="switchTab('magaza')" id="nav-magaza" class="nav-btn px-4 py-2.5 rounded-t-lg text-xs lg:text-sm font-bold tracking-wider uppercase text-gray-300 hover:text-amber-400 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-crown text-amber-400"></i>MAĞAZA
+                            <span class="bg-amber-500 text-gray-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">VIP</span>
+                        </button>
+                        <button onclick="switchTab('kurallar')" id="nav-kurallar" class="nav-btn px-4 py-2.5 rounded-t-lg text-xs lg:text-sm font-bold tracking-wider uppercase text-gray-300 hover:text-amber-400 transition">
+                            <i class="fa-solid fa-scroll mr-1.5"></i>KURALLAR
+                        </button>
+                        <button onclick="switchTab('yardim')" id="nav-yardim" class="nav-btn px-4 py-2.5 rounded-t-lg text-xs lg:text-sm font-bold tracking-wider uppercase text-gray-300 hover:text-amber-400 transition">
+                            <i class="fa-solid fa-circle-question mr-1.5"></i>YARDIM
+                        </button>
+                        <button onclick="switchTab('basvuru')" id="nav-basvuru" class="nav-btn px-4 py-2.5 rounded-t-lg text-xs lg:text-sm font-bold tracking-wider uppercase text-gray-300 hover:text-amber-400 transition">
+                            <i class="fa-solid fa-shield-halved mr-1.5"></i>YETKİLİ BAŞVURU
+                        </button>
+                    </div>
+
+                    <!-- Sağ Üst Oyuncu Kafası / Kullanıcı Adı Butonu -->
+                    <div class="flex items-center">
+                        <button onclick="openLoginModal()" class="flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-400 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                            <img id="nav-avatar" src="https://mc-heads.net/avatar/MHF_Steve/24" onerror="this.src='https://placehold.co/24x24/F59E0B/14161D?text=MC'" alt="Oyuncu Kafası" class="w-5 h-5 rounded">
+                            <span id="nav-username">Giriş Yap</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobil Açılır Menü -->
+            <div id="mobile-menu" class="hidden md:hidden bg-[#1C1F2A] border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+                <button onclick="switchTab('anasayfa'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-gray-200 hover:bg-amber-500/10 hover:text-amber-400">ANASAYFA</button>
+                <button onclick="switchTab('magaza'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-amber-400 hover:bg-amber-500/10">MAĞAZA (VIP / KASALAR / KİTLER)</button>
+                <button onclick="switchTab('kurallar'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-gray-200 hover:bg-amber-500/10 hover:text-amber-400">KURALLAR</button>
+                <button onclick="switchTab('yardim'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-gray-200 hover:bg-amber-500/10 hover:text-amber-400">YARDIM</button>
+                <button onclick="switchTab('basvuru'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-gray-200 hover:bg-amber-500/10 hover:text-amber-400">YETKİLİ BAŞVURU</button>
+            </div>
+        </nav>
+
+        <!-- Hero İçerik Alanı -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16">
+            <!-- Sunucu IP Kopyalama & Canlı Durum Göstergesi -->
+            <div class="flex flex-col items-center justify-center mb-8">
+                <button onclick="copyServerIP()" class="group relative inline-flex flex-col items-center px-6 py-2.5 rounded-2xl bg-[#14161D]/75 hover:bg-[#14161D]/90 border border-amber-500/30 hover:border-amber-400 transition cursor-pointer shadow-lg">
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-widest text-amber-400 group-hover:text-amber-300">
+                            ARCHESTMC.TKMC.NET
+                        </span>
+                        <i class="fa-regular fa-copy text-xs text-gray-400 group-hover:text-amber-400 transition"></i>
+                    </div>
+                    <span id="live-player-count" class="text-xs font-medium text-gray-300 mt-0.5">
+                        Sunucu durumu kontrol ediliyor...
+                    </span>
+                </button>
+            </div>
+
+            <!-- 3 Sütunlu Hero Yerleşimi -->
+            <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-8">
+                <!-- Sol Slot: Oyuncu Kafası Önizleme & Giriş -->
+                <div class="flex items-center justify-center md:justify-start order-2 md:order-1">
+                    <div onclick="openLoginModal()" class="flex items-center gap-4 bg-[#1C1F2A]/85 hover:bg-[#232735] backdrop-blur-md border border-white/10 hover:border-amber-500/40 p-3.5 pr-6 rounded-2xl cursor-pointer transition group shadow-xl">
+                        <div class="relative">
+                            <img id="hero-avatar" src="https://mc-heads.net/head/MHF_Steve/72" onerror="this.src='https://placehold.co/72x72/1C1F2A/FBBF24?text=MC'" alt="Minecraft Karakter Kafası" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl drop-shadow-md group-hover:scale-105 transition">
+                            <span class="absolute -bottom-1 -right-1 bg-amber-500 text-gray-950 text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow">
+                                MC
+                            </span>
+                        </div>
+                        <div>
+                            <p id="hero-username" class="text-amber-400 font-bold text-base sm:text-lg group-hover:text-amber-300 transition">
+                                Giriş Yap
+                            </p>
+                            <p id="hero-subtext" class="text-xs text-gray-400">
+                                Karakter kafanı görmek için tıkla
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orta Slot: Altın Sarısı ArchestMC Amblemi -->
+                <div class="flex flex-col items-center justify-center order-1 md:order-2">
+                    <div class="gold-glow flex flex-col items-center select-none">
+                        <svg class="w-28 h-28 sm:w-36 sm:h-36" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="20" y1="15" x2="140" y2="145" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FDE68A"/>
+                                    <stop offset="45%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#B45309"/>
+                                </linearGradient>
+                                <linearGradient id="darkShield" x1="80" y1="25" x2="80" y2="140" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#232735"/>
+                                    <stop offset="100%" stop-color="#14161D"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M80 14L134 36V78C134 113.5 111 139.5 80 148C49 139.5 26 113.5 26 78V36L80 14Z" fill="url(#darkShield)" stroke="url(#goldGrad)" stroke-width="5"/>
+                            <path d="M80 23L125 41.5V77.5C125 107.5 105.5 129.5 80 137.5C54.5 129.5 35 107.5 35 77.5V41.5L80 23Z" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <path d="M52 62L62 46L80 58L98 46L108 62H52Z" fill="url(#goldGrad)"/>
+                            <path d="M80 68L57 116H69.5L74 105.5H86L90.5 116H103L80 68ZM77.5 96L80 89.5L82.5 96H77.5Z" fill="url(#goldGrad)"/>
+                        </svg>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 -mt-2 drop-shadow">
+                            ARCHESTMC
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Sağ Slot: Discord Katıl Kartı -->
+                <div class="flex items-center justify-center md:justify-end order-3">
+                    <a href="https://discord.gg/archest" target="_blank" rel="noopener noreferrer" class="discord-card-glow flex items-center justify-between gap-5 bg-[#5865F2]/20 hover:bg-[#5865F2]/30 backdrop-blur-md border border-[#5865F2]/60 px-6 py-4 rounded-2xl transition group">
+                        <div>
+                            <span class="block text-white font-bold text-base sm:text-lg tracking-wide">Discord</span>
+                            <span class="text-xs text-indigo-200 font-medium group-hover:text-white transition">Topluluğa Katıl &rarr;</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-[#5865F2] flex items-center justify-center text-white text-2xl shadow-lg">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ANA İÇERİK ALANI                                                   -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Breadcrumb Çubuğu -->
+        <div class="bg-[#1C1F2A] border border-white/5 rounded-xl px-4 py-3 mb-6 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-gray-400">
+                <i class="fa-solid fa-compass text-amber-400"></i>
+                <span class="hover:text-white cursor-pointer" onclick="switchTab('anasayfa')">ArchestMC</span>
+                <span>/</span>
+                <span id="breadcrumb-current" class="text-amber-400 font-semibold">Haberler & Duyurular</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="switchTab('magaza')" class="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-gray-950 px-3 py-1.5 rounded-lg transition shadow">
+                    <i class="fa-solid fa-gem mr-1"></i>Mağazaya Git
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Sol Ana Sütun -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- 1) ANASAYFA / HABERLER -->
+                <section id="tab-anasayfa" class="tab-content space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display font-bold text-2xl text-white tracking-wide flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span>
+                            SON HABERLER & DUYURULAR
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Haber 1 -->
+                        <article class="bg-[#1C1F2A] border border-white/5 hover:border-amber-500/40 rounded-2xl overflow-hidden transition group flex flex-col shadow-lg">
+                            <div class="p-5 pb-3 flex items-start gap-3.5">
+                                <div class="bg-[#14161D] border border-amber-500/30 rounded-xl px-3 py-2 text-center shrink-0">
+                                    <span class="block font-display font-extrabold text-xl text-amber-400 leading-none">14</span>
+                                    <span class="block text-[10px] font-bold text-gray-400 uppercase mt-1">ARA</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-base sm:text-lg text-amber-400 group-hover:text-amber-300 transition leading-snug">
+                                        ARCHESTMC BÜYÜK AÇILIŞ BAŞLADI!
+                                    </h3>
+                                    <div class="flex items-center gap-3 text-xs text-gray-400 mt-1">
+                                        <span><i class="fa-solid fa-user-shield text-amber-500 mr-1"></i>Yönetim</span>
+                                        <span><i class="fa-solid fa-eye mr-1"></i>1.420</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-5">
+                                <div class="relative h-44 rounded-xl overflow-hidden bg-[#14161D]">
+                                    <img src="https://images.unsplash.com/photo-1587573089734-09cb69c0f2b4?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x400/1C1F2A/FBBF24?text=ArchestMC+Acilis'" alt="ArchestMC Açılış" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#14161D] via-transparent to-transparent"></div>
+                                    <span class="absolute bottom-2.5 left-3 bg-amber-500 text-gray-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                                        SEZON 1
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-5 pt-4 flex-1 flex flex-col justify-between">
+                                <p class="text-sm text-gray-300 line-clamp-3 leading-relaxed">
+                                    ArchestMC kapılarını açtı! Özel kasalar, süper kahraman temalı kitler, aktif ekonomi ve aylık VIP paketleriyle maceraya hemen katıl.
+                                </p>
+                                <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+                                    <span class="text-xs text-amber-400/80 font-medium">IP: archestmc.tkmc.net</span>
+                                    <button onclick="openNewsModal(0)" class="text-xs font-bold text-white hover:text-amber-400 transition flex items-center gap-1">
+                                        Devamını Oku <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Haber 2 -->
+                        <article class="bg-[#1C1F2A] border border-white/5 hover:border-amber-500/40 rounded-2xl overflow-hidden transition group flex flex-col shadow-lg">
+                            <div class="p-5 pb-3 flex items-start gap-3.5">
+                                <div class="bg-[#14161D] border border-amber-500/30 rounded-xl px-3 py-2 text-center shrink-0">
+                                    <span class="block font-display font-extrabold text-xl text-amber-400 leading-none">12</span>
+                                    <span class="block text-[10px] font-bold text-gray-400 uppercase mt-1">ARA</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-base sm:text-lg text-amber-400 group-hover:text-amber-300 transition leading-snug">
+                                        VIP, KASALAR & KİTLER MAĞAZASI AKTİF
+                                    </h3>
+                                    <div class="flex items-center gap-3 text-xs text-gray-400 mt-1">
+                                        <span><i class="fa-solid fa-code text-amber-500 mr-1"></i>Geliştirici</span>
+                                        <span><i class="fa-solid fa-eye mr-1"></i>985</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-5">
+                                <div class="relative h-44 rounded-xl overflow-hidden bg-[#14161D]">
+                                    <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x400/1C1F2A/FBBF24?text=ArchestMC+Magaza'" alt="ArchestMC Mağaza" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#14161D] via-transparent to-transparent"></div>
+                                    <span class="absolute bottom-2.5 left-3 bg-emerald-500 text-gray-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">
+                                        MAĞAZA
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-5 pt-4 flex-1 flex flex-col justify-between">
+                                <p class="text-sm text-gray-300 line-clamp-3 leading-relaxed">
+                                    Mağaza sekmesinde VIP (Aylık), Kasalar ve Kitler kategorilerini inceleyebilir, Minecraft kullanıcı adını girerek Shopify ödemesine geçebilirsin.
+                                </p>
+                                <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+                                    <span class="text-xs text-emerald-400 font-medium">Shopify Altyapısı</span>
+                                    <button onclick="openNewsModal(1)" class="text-xs font-bold text-white hover:text-amber-400 transition flex items-center gap-1">
+                                        Devamını Oku <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Mağaza Hızlı Geçiş Bannerı -->
+                    <div class="bg-gradient-to-r from-amber-500/20 via-[#1C1F2A] to-[#1C1F2A] border border-amber-500/30 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-2xl shrink-0">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-xl text-white">VIP, Kasalar ve Kitler Seni Bekliyor!</h4>
+                                <p class="text-xs sm:text-sm text-gray-300">Aylık VIP paketleri, özel kasalar ve 12 farklı kit seçeneğini hemen incele.</p>
+                            </div>
+                        </div>
+                        <button onclick="switchTab('magaza')" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold text-sm px-5 py-3 rounded-xl transition shrink-0 shadow-lg shadow-amber-500/20">
+                            Mağazaya Git &rarr;
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 2) MAĞAZA (3 KATEGORİ: VIP, KASALAR, KİTLER) -->
+                <section id="tab-magaza" class="tab-content hidden space-y-6">
+                    <div class="bg-[#1C1F2A] border border-white/5 p-5 rounded-2xl space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="font-display font-bold text-2xl text-white tracking-wide flex items-center gap-2">
+                                    <i class="fa-solid fa-store text-amber-400"></i>
+                                    ARCHESTMC MAĞAZA
+                                </h2>
+                                <p class="text-xs sm:text-sm text-gray-400 mt-0.5">
+                                    Bir ürün seçtiğinde <span class="text-amber-400 font-semibold">Minecraft kullanıcı adın</span> istenir ve Shopify ürün bağlantısına yönlendirilirsin.
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+                                <i class="fa-solid fa-shield-check"></i> Shopify Bağlantılı
+                            </span>
+                        </div>
+
+                        <!-- 3 Ana Mağaza Sekmesi: VIP | Kasalar | Kitler -->
+                        <div class="grid grid-cols-3 gap-2 bg-[#14161D] p-1.5 rounded-xl border border-white/10">
+                            <button onclick="switchStoreCategory('vip')" id="store-tab-vip" class="store-tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-500 text-gray-950 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-crown"></i>
+                                <span>VIP</span>
+                            </button>
+                            <button onclick="switchStoreCategory('kasalar')" id="store-tab-kasalar" class="store-tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-gray-300 hover:text-amber-400 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-box-open"></i>
+                                <span>Kasalar</span>
+                            </button>
+                            <button onclick="switchStoreCategory('kitler')" id="store-tab-kitler" class="store-tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-gray-300 hover:text-amber-400 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-sword"></i>
+                                <span>Kitler</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KATEGORİ 1: VIP (Sadece Aylık) -->
+                    <div id="store-panel-vip" class="store-panel grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- VIP -->
+                        <div class="bg-[#1C1F2A] border border-emerald-500/30 hover:border-emerald-400 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-extrabold px-3 py-1 rounded-lg">AYLIK PAKET</span>
+                                    <i class="fa-solid fa-star text-emerald-400 text-xl"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-2xl text-white">VIP</h3>
+                                <div class="mt-2 mb-4 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-4xl text-emerald-400">49 TL</span>
+                                    <span class="text-xs text-gray-400">/ Aylık</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-300 border-t border-white/5 pt-4">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Sohbette <span class="text-emerald-400 font-semibold">[VIP]</span> etiketi</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/kit vip</code> ve <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/feed</code></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> VIP Maden alanına giriş</li>
+                                </ul>
+                            </div>
+                            <button onclick="openShopifyModal('vip')" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al (49 TL)
+                            </button>
+                        </div>
+
+                        <!-- AVIP -->
+                        <div class="bg-[#1C1F2A] border border-sky-500/30 hover:border-sky-400 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-sky-500/15 text-sky-400 border border-sky-500/30 text-xs font-extrabold px-3 py-1 rounded-lg">AYLIK PAKET</span>
+                                    <i class="fa-solid fa-gem text-sky-400 text-xl"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-2xl text-white">AVIP</h3>
+                                <div class="mt-2 mb-4 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-4xl text-sky-400">99 TL</span>
+                                    <span class="text-xs text-gray-400">/ Aylık</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-300 border-t border-white/5 pt-4">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> Tüm <b>VIP</b> ayrıcalıkları</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> Sohbette <span class="text-sky-400 font-semibold">[AVIP]</span> etiketi</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400 text-xs"></i> <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/kit avip</code> ve <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/heal</code></li>
+                                </ul>
+                            </div>
+                            <button onclick="openShopifyModal('avip')" class="mt-6 w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al (99 TL)
+                            </button>
+                        </div>
+
+                        <!-- AVIP+ -->
+                        <div class="bg-[#1C1F2A] border border-purple-500/40 hover:border-purple-400 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-purple-500/15 text-purple-400 border border-purple-500/30 text-xs font-extrabold px-3 py-1 rounded-lg">AYLIK PAKET</span>
+                                    <i class="fa-solid fa-bolt text-purple-400 text-xl"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-2xl text-white">AVIP+</h3>
+                                <div class="mt-2 mb-4 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-4xl text-purple-400">149 TL</span>
+                                    <span class="text-xs text-gray-400">/ Aylık</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-300 border-t border-white/5 pt-4">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Tüm <b>AVIP</b> ayrıcalıkları</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Sohbette <span class="text-purple-400 font-semibold">[AVIP+]</span> etiketi</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/kit avipplus</code> ve <code class="text-xs bg-black/30 px-1.5 py-0.5 rounded">/repair</code></li>
+                                </ul>
+                            </div>
+                            <button onclick="openShopifyModal('avipplus')" class="mt-6 w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al (149 TL)
+                            </button>
+                        </div>
+
+                        <!-- SPONSOR -->
+                        <div class="bg-gradient-to-b from-amber-500/15 to-[#1C1F2A] border-2 border-amber-500 rounded-2xl p-6 flex flex-col justify-between transition shadow-xl relative">
+                            <span class="absolute -top-3 right-5 bg-amber-500 text-gray-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full uppercase tracking-wider shadow">
+                                EN KAPSAMLI AYLIK
+                            </span>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-extrabold px-3 py-1 rounded-lg">AYLIK PAKET</span>
+                                    <i class="fa-solid fa-crown text-amber-400 text-2xl"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-2xl text-amber-400">SPONSOR</h3>
+                                <div class="mt-2 mb-4 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-4xl text-amber-400">249 TL</span>
+                                    <span class="text-xs text-gray-300">/ Aylık</span>
+                                </div>
+                                <ul class="space-y-2 text-sm text-gray-200 border-t border-amber-500/20 pt-4">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400 text-xs"></i> Tüm <b>AVIP+</b> ayrıcalıkları</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400 text-xs"></i> Altın <span class="text-amber-400 font-bold">[SPONSOR]</span> ön eki</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-crown text-amber-400 text-xs"></i> <code class="text-xs bg-black/40 px-1.5 py-0.5 rounded">/kit sponsor</code> ve özel ödüller</li>
+                                </ul>
+                            </div>
+                            <button onclick="openShopifyModal('sponsor')" class="mt-6 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al (249 TL)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KATEGORİ 2: KASALAR (3 Kasa) -->
+                    <div id="store-panel-kasalar" class="store-panel hidden grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Para Kasası -->
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/60 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-xl text-white">Para Kasası</h3>
+                                <p class="text-xs text-gray-400 mt-1">Oyun içi bakiye ve ekonomi ödülleri içerir.</p>
+                                <div class="mt-4 mb-2">
+                                    <span class="font-display font-extrabold text-3xl text-amber-400">20 TL</span>
+                                </div>
+                            </div>
+                            <button onclick="openShopifyModal('para_kasasi')" class="mt-5 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al
+                            </button>
+                        </div>
+
+                        <!-- Kit Kasası -->
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/60 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl mb-4">
+                                    <i class="fa-solid fa-box"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-xl text-white">Kit Kasası</h3>
+                                <p class="text-xs text-gray-400 mt-1">Özel ekipman ve kit ödülleri düşürme şansı sunar.</p>
+                                <div class="mt-4 mb-2">
+                                    <span class="font-display font-extrabold text-3xl text-amber-400">35 TL</span>
+                                </div>
+                            </div>
+                            <button onclick="openShopifyModal('kit_kasasi')" class="mt-5 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al
+                            </button>
+                        </div>
+
+                        <!-- Archest Kasa -->
+                        <div class="bg-gradient-to-b from-amber-500/15 to-[#1C1F2A] border border-amber-500/60 hover:border-amber-400 rounded-2xl p-6 flex flex-col justify-between transition shadow-lg">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl mb-4">
+                                    <i class="fa-solid fa-vault"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-xl text-amber-400">Archest Kasa</h3>
+                                <p class="text-xs text-gray-300 mt-1">Sunucunun en değerli özel ganimetlerini içerir.</p>
+                                <div class="mt-4 mb-2">
+                                    <span class="font-display font-extrabold text-3xl text-amber-400">50 TL</span>
+                                </div>
+                            </div>
+                            <button onclick="openShopifyModal('archest_kasa')" class="mt-5 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bag-shopping"></i> Satın Al
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KATEGORİ 3: KİTLER (12 Kit) -->
+                    <div id="store-panel-kitler" class="store-panel hidden grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <!-- Kit kartları dinamik olarak veya doğrudan render edilebilir; netlik için açık kartlar aşağıda -->
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Rakun Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">20 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_rakun')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Magma Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">30 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_magma')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Shulker Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">40 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_shulker')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Enderman Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">50 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_enderman')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Wither Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">60 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_wither')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Kaptan Amerika Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">70 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_kaptan_amerika')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Flash Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">80 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_flash')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Hulk Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">90 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_hulk')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Spider-Man Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">100 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_spiderman')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Iron Man Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">110 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_ironman')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-[#1C1F2A] border border-white/10 hover:border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">KİT</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-0.5">Dr. Strange Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">120 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_dr_strange')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+
+                        <div class="bg-gradient-to-b from-amber-500/15 to-[#1C1F2A] border border-amber-500/60 hover:border-amber-400 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">ÖZEL KİT</span>
+                                <h3 class="font-display font-bold text-xl text-amber-400 mt-0.5">Thor Kiti</h3>
+                                <p class="font-display font-extrabold text-2xl text-amber-400 mt-3">130 TL</p>
+                            </div>
+                            <button onclick="openShopifyModal('kit_thor')" class="mt-4 w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2 rounded-xl text-xs sm:text-sm transition">
+                                Satın Al
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3) KURALLAR -->
+                <section id="tab-kurallar" class="tab-content hidden space-y-4">
+                    <div class="bg-[#1C1F2A] border border-white/5 p-6 rounded-2xl">
+                        <h2 class="font-display font-bold text-2xl text-amber-400 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-scroll"></i> SUNUCU KURALLARI
+                        </h2>
+                        <div class="space-y-3 text-sm text-gray-300">
+                            <div class="bg-[#14161D] p-4 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white mb-1">1. Hile ve Yasaklı Modlar</h4>
+                                <p class="text-gray-400">Haksız avantaj sağlayan hile yazılımları, makro/otomatik tıklama programları ve X-Ray kullanımı yasaktır.</p>
+                            </div>
+                            <div class="bg-[#14161D] p-4 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white mb-1">2. Sohbet ve Saygı</h4>
+                                <p class="text-gray-400">Küfür, hakaret, taciz, reklam ve sohbeti kirletecek spam davranışları cezalandırılır.</p>
+                            </div>
+                            <div class="bg-[#14161D] p-4 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-white mb-1">3. Hata Bildirimi</h4>
+                                <p class="text-gray-400">Oyun açıklarını kişisel çıkar için kullanmak yerine yetkililere bildirmelisiniz.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4) YARDIM -->
+                <section id="tab-yardim" class="tab-content hidden space-y-4">
+                    <div class="bg-[#1C1F2A] border border-white/5 p-6 rounded-2xl">
+                        <h2 class="font-display font-bold text-2xl text-amber-400 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question"></i> YARDIM & SSS
+                        </h2>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-[#14161D] p-4 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-amber-400 mb-1">Sunucu IP adresi nedir?</h4>
+                                <p class="text-gray-300">Minecraft istemcisinden <code class="bg-black/40 text-amber-300 px-2 py-0.5 rounded">archestmc.tkmc.net</code> adresine bağlanabilirsin.</p>
+                            </div>
+                            <div class="bg-[#14161D] p-4 rounded-xl border border-white/5">
+                                <h4 class="font-bold text-amber-400 mb-1">Satın alımlar nasıl işliyor?</h4>
+                                <p class="text-gray-300">Mağazada ürünü seçtiğinde Minecraft kullanıcı adını girer ve Shopify ürün sayfasına yönlendirilirsin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5) YETKİLİ BAŞVURU -->
+                <section id="tab-basvuru" class="tab-content hidden space-y-4">
+                    <div class="bg-[#1C1F2A] border border-white/5 p-6 rounded-2xl">
+                        <h2 class="font-display font-bold text-2xl text-amber-400 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> YETKİLİ BAŞVURU FORMU
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-400 mb-5">ArchestMC ekibine katılmak için başvuru bilgilerini doldurabilirsin.</p>
+                        <form onsubmit="submitStaffForm(event)" class="space-y-4 text-sm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-300 font-medium mb-1">Minecraft Kullanıcı Adı</label>
+                                    <input type="text" required placeholder="Örn: SametMC" class="w-full bg-[#14161D] border border-white/10 focus:border-amber-500 rounded-xl px-4 py-2.5 text-white outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 font-medium mb-1">Discord Kullanıcı Adı</label>
+                                    <input type="text" required placeholder="Örn: samet_mc" class="w-full bg-[#14161D] border border-white/10 focus:border-amber-500 rounded-xl px-4 py-2.5 text-white outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 font-medium mb-1">Başvuru Notu</label>
+                                <textarea rows="3" required placeholder="Kısaca kendini ve deneyimini yaz..." class="w-full bg-[#14161D] border border-white/10 focus:border-amber-500 rounded-xl px-4 py-2.5 text-white outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold px-6 py-3 rounded-xl transition shadow-lg">
+                                Başvuruyu Gönder
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Sağ Sidebar: Discord Widget & Sunucu Bilgileri -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="bg-[#1C1F2A] border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="bg-[#5865F2] px-5 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 text-white font-bold text-lg">
+                            <i class="fa-brands fa-discord text-2xl"></i>
+                            <span>Discord</span>
+                        </div>
+                        <span class="text-xs font-semibold bg-black/25 text-white px-2.5 py-1 rounded-full">
+                            discord.gg/archest
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-3 text-xs sm:text-sm">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">TOPLULUK KANALLARI</p>
+                        <div class="space-y-2 text-gray-300">
+                            <div class="flex items-center justify-between bg-[#14161D]/70 px-3 py-2 rounded-lg">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-amber-400"></i> ✨ • Genel Sohbet</span>
+                                <span class="text-xs text-emerald-400 font-semibold">Aktif</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-[#14161D]/70 px-3 py-2 rounded-lg">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-gray-400"></i> 🎧 • Destek Odası</span>
+                                <span class="text-xs text-gray-500">Hazır</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-[#14161D]/70 px-3 py-2 rounded-lg">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-amber-400"></i> 👑 • VIP Sohbet</span>
+                                <span class="text-xs text-amber-400/80">VIP</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/5">
+                            <a href="https://discord.gg/archest" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold py-3 rounded-xl transition shadow-lg">
+                                Sunucuya Katıl (discord.gg/archest)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#1C1F2A] border border-amber-500/20 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">SUNUCU BİLGİLERİ</span>
+                        <span class="bg-emerald-500/15 text-emerald-400 text-[11px] font-bold px-2 py-0.5 rounded">AKTİF</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-[#14161D] p-3 rounded-xl border border-white/5">
+                        <div>
+                            <span class="block text-[11px] text-gray-400">Sunucu IP Adresi</span>
+                            <span class="font-mono font-bold text-sm text-white">archestmc.tkmc.net</span>
+                        </div>
+                        <button onclick="copyServerIP()" class="bg-amber-500 hover:bg-amber-400 text-gray-950 text-xs font-extrabold px-3 py-2 rounded-lg transition">
+                            Kopyala
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="bg-[#101218] border-t border-white/5 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div class="flex items-center gap-3">
+                <span class="font-display font-extrabold text-lg text-amber-400 tracking-wider">ARCHESTMC</span>
+                <span>&copy; 2026 Tüm Hakları Saklıdır.</span>
+            </div>
+            <div class="text-center sm:text-right">
+                <p>ArchestMC, Mojang Studios veya Microsoft ile bağlantılı değildir.</p>
+                <p class="text-gray-500 mt-0.5">Sunucu Adresi: <span class="text-amber-400/80">archestmc.tkmc.net</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALLAR: OYUNCU KAFASI GİRİŞİ & SHOPIFY KULLANICI ADI ONAYI          -->
+    <!-- ===================================================================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#1C1F2A] border border-amber-500/30 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-xl text-amber-400">Karakter Kafası Önizleme</h3>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-gray-400 mb-4">Minecraft kullanıcı adını girerek karakter kafanı görebilir ve mağaza ekranında otomatik doldurulmasını sağlayabilirsin.</p>
+            <input id="modal-username-input" type="text" maxlength="16" placeholder="Minecraft Kullanıcı Adın" class="w-full bg-[#14161D] border border-white/10 focus:border-amber-500 rounded-xl px-4 py-3 text-white text-sm outline-none mb-4">
+            <div class="flex gap-2">
+                <button onclick="savePlayerUsername()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-2.5 rounded-xl text-sm transition">
+                    Kaydet
+                </button>
+                <button onclick="closeLoginModal()" class="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 rounded-xl text-sm font-semibold">
+                    İptal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopify-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#1C1F2A] border border-amber-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <span class="bg-amber-500/20 text-amber-400 text-xs font-extrabold px-2.5 py-1 rounded-lg">SHOPIFY YÖNLENDİRME</span>
+                <button onclick="closeShopifyModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <h3 id="shopify-modal-title" class="font-display font-extrabold text-2xl text-white mb-1">Ürün Adı</h3>
+            <p id="shopify-modal-price" class="text-amber-400 font-bold text-lg mb-4">0 TL</p>
+
+            <div class="bg-[#14161D] border border-white/10 rounded-xl p-4 mb-4">
+                <label class="block text-xs font-bold text-gray-300 mb-1.5">
+                    Minecraft Kullanıcı Adı <span class="text-red-400">*</span>
+                </label>
+                <input id="checkout-mc-nick" type="text" maxlength="16" placeholder="Oyundaki tam kullanıcı adın" class="w-full bg-[#1C1F2A] border border-amber-500/40 focus:border-amber-400 rounded-lg px-3.5 py-2.5 text-white text-sm outline-none">
+                <p class="text-[11px] text-gray-400 mt-2">
+                    <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i>
+                    Devam ettiğinde seçilen ürünün Shopify bağlantısı açılır.
+                </p>
+            </div>
+
+            <button onclick="proceedToShopify()" class="w-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg">
+                <span>Shopify Ürününe Git</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="news-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#1C1F2A] border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <span id="news-modal-date" class="text-xs font-bold text-amber-400">Tarih</span>
+                <button onclick="closeNewsModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <h3 id="news-modal-title" class="font-display font-bold text-2xl text-white mb-3">Başlık</h3>
+            <p id="news-modal-body" class="text-sm text-gray-300 leading-relaxed whitespace-pre-line mb-5"></p>
+            <button onclick="closeNewsModal()" class="w-full bg-white/10 hover:bg-white/15 text-white font-bold py-2.5 rounded-xl text-sm">Kapat</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SHOPIFY_LINKS AYARLARI & MAĞAZA ETKİLEŞİMLERİ              -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * SHOPIFY ÜRÜN BAĞLANTILARI
+         * Shopify mağazanda ürünleri oluşturduktan sonra buradaki URL alanlarını
+         * kendi ürün linklerinle değiştirebilirsin.
+         */
+        const SHOPIFY_LINKS = {
+            // 1) VIP Paketleri (Yalnızca Aylık)
+            vip: {
+                name: "VIP (Aylık)",
+                price: "49 TL",
+                url: "https://archestmc.myshopify.com/products/vip"
+            },
+            avip: {
+                name: "AVIP (Aylık)",
+                price: "99 TL",
+                url: "https://archestmc.myshopify.com/products/avip"
+            },
+            avipplus: {
+                name: "AVIP+ (Aylık)",
+                price: "149 TL",
+                url: "https://archestmc.myshopify.com/products/avip-plus"
+            },
+            sponsor: {
+                name: "SPONSOR (Aylık)",
+                price: "249 TL",
+                url: "https://archestmc.myshopify.com/products/sponsor"
+            },
+
+            // 2) Kasalar
+            para_kasasi: {
+                name: "Para Kasası",
+                price: "20 TL",
+                url: "https://archestmc.myshopify.com/products/para-kasasi"
+            },
+            kit_kasasi: {
+                name: "Kit Kasası",
+                price: "35 TL",
+                url: "https://archestmc.myshopify.com/products/kit-kasasi"
+            },
+            archest_kasa: {
+                name: "Archest Kasa",
+                price: "50 TL",
+                url: "https://archestmc.myshopify.com/products/archest-kasa"
+            },
+
+            // 3) Kitler
+            kit_rakun: {
+                name: "Rakun Kiti",
+                price: "20 TL",
+                url: "https://archestmc.myshopify.com/products/rakun-kiti"
+            },
+            kit_magma: {
+                name: "Magma Kiti",
+                price: "30 TL",
+                url: "https://archestmc.myshopify.com/products/magma-kiti"
+            },
+            kit_shulker: {
+                name: "Shulker Kiti",
+                price: "40 TL",
+                url: "https://archestmc.myshopify.com/products/shulker-kiti"
+            },
+            kit_enderman: {
+                name: "Enderman Kiti",
+                price: "50 TL",
+                url: "https://archestmc.myshopify.com/products/enderman-kiti"
+            },
+            kit_wither: {
+                name: "Wither Kiti",
+                price: "60 TL",
+                url: "https://archestmc.myshopify.com/products/wither-kiti"
+            },
+            kit_kaptan_amerika: {
+                name: "Kaptan Amerika Kiti",
+                price: "70 TL",
+                url: "https://archestmc.myshopify.com/products/kaptan-amerika-kiti"
+            },
+            kit_flash: {
+                name: "Flash Kiti",
+                price: "80 TL",
+                url: "https://archestmc.myshopify.com/products/flash-kiti"
+            },
+            kit_hulk: {
+                name: "Hulk Kiti",
+                price: "90 TL",
+                url: "https://archestmc.myshopify.com/products/hulk-kiti"
+            },
+            kit_spiderman: {
+                name: "Spider-Man Kiti",
+                price: "100 TL",
+                url: "https://archestmc.myshopify.com/products/spider-man-kiti"
+            },
+            kit_ironman: {
+                name: "Iron Man Kiti",
+                price: "110 TL",
+                url: "https://archestmc.myshopify.com/products/iron-man-kiti"
+            },
+            kit_dr_strange: {
+                name: "Dr. Strange Kiti",
+                price: "120 TL",
+                url: "https://archestmc.myshopify.com/products/dr-strange-kiti"
+            },
+            kit_thor: {
+                name: "Thor Kiti",
+                price: "130 TL",
+                url: "https://archestmc.myshopify.com/products/thor-kiti"
+            }
+        };
+
+        const SERVER_IP = "archestmc.tkmc.net";
+        let selectedItemKey = "vip";
+        let savedUsername = localStorage.getItem("archest_mc_user") || "";
+
+        const NEWS_DATA = [
+            {
+                date: "14 Aralık 2026 • Yönetim",
+                title: "ARCHESTMC BÜYÜK AÇILIŞ BAŞLADI!",
+                body: "ArchestMC sunucusu açıldı!\n\n• IP: archestmc.tkmc.net\n• Discord: discord.gg/archest\n• Mağazada VIP (Aylık), Kasalar ve 12 farklı Kit seni bekliyor."
+            },
+            {
+                date: "12 Aralık 2026 • Geliştirici",
+                title: "VIP, KASALAR & KİTLER MAĞAZASI AKTİF",
+                body: "Mağaza sekmesinde VIP, Kasalar ve Kitler kategorileri ayrı sekmeler halinde düzenlendi. Satın al butonuna bastığında Minecraft kullanıcı adını girip Shopify ürün sayfasına geçebilirsin."
+            }
+        ];
+
+        window.addEventListener("DOMContentLoaded", () => {
+            if (savedUsername) {
+                applyUsernameUI(savedUsername);
+            }
+            fetchServerStatus();
+        });
+
+        // Sunucu durumunu canlı sorgular; erişilemezse bilgilendirici fallback gösterir
+        async function fetchServerStatus() {
+            const statusEl = document.getElementById("live-player-count");
+            try {
+                const res = await fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`);
+                const data = await res.json();
+                if (data && data.online) {
+                    statusEl.innerHTML = `<span class="text-emerald-400 font-bold">${data.players.online}</span> / ${data.players.max} Oyuncu Aktif • Kopyalamak İçin Tıkla`;
+                } else {
+                    statusEl.innerHTML = `<span class="text-amber-400 font-semibold">Sunucu Beklemede</span> • IP Kopyalamak İçin Tıkla`;
+                }
+            } catch (_) {
+                statusEl.innerHTML = `<span class="text-amber-400 font-semibold">Durum Bağlantısı Bekleniyor</span> • IP Kopyalamak İçin Tıkla`;
+            }
+        }
+
+        function copyServerIP() {
+            const tempInput = document.createElement("input");
+            tempInput.value = SERVER_IP;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Sunucu IP kopyalandı: ${SERVER_IP}`, "success");
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("nav-link-active"));
+
+            const targetSection = document.getElementById(`tab-${tabName}`);
+            const targetNav = document.getElementById(`nav-${tabName}`);
+            if (targetSection) targetSection.classList.remove("hidden");
+            if (targetNav) targetNav.classList.add("nav-link-active");
+
+            const labels = {
+                anasayfa: "Haberler & Duyurular",
+                magaza: "Mağaza (VIP / Kasalar / Kitler)",
+                kurallar: "Sunucu Kuralları",
+                yardim: "Yardım & SSS",
+                basvuru: "Yetkili Başvurusu"
+            };
+            document.getElementById("breadcrumb-current").textContent = labels[tabName] || "Anasayfa";
+        }
+
+        function switchStoreCategory(category) {
+            document.querySelectorAll(".store-panel").forEach(panel => {
+                panel.classList.add("hidden");
+                panel.classList.remove("grid");
+            });
+            document.querySelectorAll(".store-tab-btn").forEach(btn => {
+                btn.className = "store-tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-gray-300 hover:text-amber-400 transition flex items-center justify-center gap-2";
+            });
+
+            const activePanel = document.getElementById(`store-panel-${category}`);
+            const activeBtn = document.getElementById(`store-tab-${category}`);
+            if (activePanel) {
+                activePanel.classList.remove("hidden");
+                activePanel.classList.add("grid");
+            }
+            if (activeBtn) {
+                activeBtn.className = "store-tab-btn py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-500 text-gray-950 transition flex items-center justify-center gap-2";
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        function openLoginModal() {
+            document.getElementById("modal-username-input").value = savedUsername;
+            document.getElementById("login-modal").classList.remove("hidden");
+        }
+
+        function closeLoginModal() {
+            document.getElementById("login-modal").classList.add("hidden");
+        }
+
+        function savePlayerUsername() {
+            const val = document.getElementById("modal-username-input").value.trim();
+            if (!val) {
+                showToast("Lütfen bir Minecraft kullanıcı adı girin.", "error");
+                return;
+            }
+            savedUsername = val;
+            localStorage.setItem("archest_mc_user", val);
+            applyUsernameUI(val);
+            closeLoginModal();
+            showToast(`Karakter kafası güncellendi: ${val}`, "success");
+        }
+
+        function applyUsernameUI(nick) {
+            document.getElementById("nav-username").textContent = nick;
+            document.getElementById("hero-username").textContent = nick;
+            document.getElementById("hero-subtext").textContent = "Kullanıcı adı kayıtlı • Değiştirmek için tıkla";
+            document.getElementById("nav-avatar").src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/24`;
+            document.getElementById("hero-avatar").src = `https://mc-heads.net/head/${encodeURIComponent(nick)}/72`;
+        }
+
+        function openShopifyModal(itemKey) {
+            const item = SHOPIFY_LINKS[itemKey];
+            if (!item) return;
+            selectedItemKey = itemKey;
+            document.getElementById("shopify-modal-title").textContent = item.name;
+            document.getElementById("shopify-modal-price").textContent = item.price;
+            document.getElementById("checkout-mc-nick").value = savedUsername;
+            document.getElementById("shopify-modal").classList.remove("hidden");
+        }
+
+        function closeShopifyModal() {
+            document.getElementById("shopify-modal").classList.add("hidden");
+        }
+
+        function proceedToShopify() {
+            const nick = document.getElementById("checkout-mc-nick").value.trim();
+            if (!nick) {
+                showToast("Lütfen önce Minecraft kullanıcı adını girin.", "error");
+                return;
+            }
+            savedUsername = nick;
+            localStorage.setItem("archest_mc_user", nick);
+            applyUsernameUI(nick);
+
+            const item = SHOPIFY_LINKS[selectedItemKey];
+            const separator = item.url.includes("?") ? "&" : "?";
+            const targetUrl = `${item.url}${separator}note=${encodeURIComponent("MC_Nick:" + nick)}`;
+
+            showToast(`${nick} için Shopify ürün sayfası açılıyor...`, "success");
+            setTimeout(() => {
+                window.open(targetUrl, "_blank", "noopener,noreferrer");
+                closeShopifyModal();
+            }, 500);
+        }
+
+        function openNewsModal(idx) {
+            const item = NEWS_DATA[idx];
+            if (!item) return;
+            document.getElementById("news-modal-date").textContent = item.date;
+            document.getElementById("news-modal-title").textContent = item.title;
+            document.getElementById("news-modal-body").textContent = item.body;
+            document.getElementById("news-modal").classList.remove("hidden");
+        }
+
+        function closeNewsModal() {
+            document.getElementById("news-modal").classList.add("hidden");
+        }
+
+        function submitStaffForm(event) {
+            event.preventDefault();
+            showToast("Yetkili başvurunuz alındı.", "success");
+            event.target.reset();
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const borderClass = type === "error" ? "border-red-500 text-red-200" : "border-amber-500 text-amber-100";
+            const iconClass = type === "error" ? "fa-circle-exclamation text-red-400" : "fa-circle-check text-amber-400";
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 bg-[#1C1F2A] border ${borderClass} px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium transition-opacity duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
