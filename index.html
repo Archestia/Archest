@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchestMC — Sunucu Mağazası</title>
+  <title>ArchestMC — Sunucu ve Mağaza</title>
   <style>
     :root {
-      --bg: #0d0d10;
-      --card: #16161c;
-      --card-hover: #1d1d26;
+      --bg: #121318;
+      --surface: #1a1c24;
+      --surface-2: #222530;
+      --accent: #5b6ef5;
+      --accent-2: #8c52ff;
+      --accent-soft: rgba(91, 110, 245, 0.16);
       --gold: #f5b700;
-      --gold-soft: rgba(245, 183, 0, 0.14);
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --border: rgba(245, 183, 0, 0.22);
+      --text: #f3f4f8;
+      --muted: #9aa0b4;
+      --border: rgba(255, 255, 255, 0.09);
     }
 
     * {
@@ -24,167 +26,482 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1b1708 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 6%;
-      border-bottom: 1px solid var(--border);
-      background: rgba(13, 13, 16, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .logo {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-    }
-
-    .auth-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-badge {
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: 0.18s ease;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #111;
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--gold-soft);
-    }
-
-    .hero {
-      text-align: center;
-      padding: 52px 6% 28px;
-    }
-
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 22px;
-      line-height: 1.5;
-    }
-
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-      padding: 0 6%;
-    }
-
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 18px;
-      padding: 0 6% 64px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: 0.18s ease;
-    }
-
-    .card:hover {
-      background: var(--card-hover);
-      transform: translateY(-2px);
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .price {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Modal */
+    /* Üst Menü Çubuğu */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4%;
+      height: 56px;
+      background: #171920;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-left::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-link {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.6px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 17px 2px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: #8ea0ff;
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .user-pill {
+      background: var(--accent-soft);
+      border: 1px solid rgba(91, 110, 245, 0.35);
+      color: #b7c3ff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: 0.16s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #2b2f3d;
+    }
+
+    /* Hero / Banner Alanı */
+    .hero-banner {
+      position: relative;
+      min-height: 290px;
+      background:
+        linear-gradient(180deg, rgba(18, 19, 24, 0.45) 0%, rgba(18, 19, 24, 0.92) 100%),
+        radial-gradient(circle at 20% 30%, rgba(91, 110, 245, 0.35), transparent 50%),
+        radial-gradient(circle at 80% 25%, rgba(140, 82, 255, 0.28), transparent 50%),
+        linear-gradient(135deg, #1b2234 0%, #141720 60%, #1d182b 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 4%;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1160px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-side-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: flex-start;
+    }
+
+    .player-head {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #232736;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      padding: 6px;
+      gap: 1px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .player-head span {
+      background: #474d63;
+      border-radius: 1px;
+    }
+
+    .player-head span.eye {
+      background: #fff;
+    }
+
+    .player-head span.pupil {
+      background: #14161f;
+    }
+
+    .player-head span.mouth {
+      background: #2b2628;
+    }
+
+    .hero-login-trigger {
+      background: transparent;
+      border: none;
+      color: #93a5ff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 4px 0;
+      text-align: left;
+    }
+
+    .hero-login-trigger:hover {
+      text-decoration: underline;
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+
+    .server-emblem {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(91, 110, 245, 0.25), rgba(140, 82, 255, 0.25));
+      border: 1px solid rgba(142, 160, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .server-ip {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .server-status {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-side-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .discord-card {
+      background: rgba(26, 28, 36, 0.88);
+      border: 1px solid rgba(114, 137, 218, 0.35);
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(6px);
+      transition: 0.18s ease;
+    }
+
+    .discord-card:hover {
+      transform: translateY(-2px);
+      border-color: #8ea0ff;
+    }
+
+    .discord-card strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .discord-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .discord-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #5865f2;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Ana Konteyner */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 22px 4% 64px;
+    }
+
+    .breadcrumb-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .breadcrumb-bar strong {
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    /* Haberler Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-thumb {
+      height: 155px;
+      background: linear-gradient(135deg, #252c48 0%, #1d1b33 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-body {
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .date-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .date-box .day {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #8ea0ff;
+    }
+
+    .date-box .month {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .news-body h3 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .news-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Mağaza Sekmeleri ve Kartları */
+    .store-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.16s ease;
+    }
+
+    .product-card:hover {
+      background: var(--surface-2);
+      border-color: rgba(142, 160, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .product-card h3 {
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .product-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #8ea0ff;
+    }
+
+    /* Bilgi Paneli (Yardım / Yetkili / Tierlist / Kurallar) */
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .info-box h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+    }
+
+    .info-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Giriş Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -197,9 +514,9 @@
     }
 
     .modal {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       width: 100%;
       max-width: 390px;
       padding: 24px;
@@ -207,13 +524,14 @@
 
     .modal h2 {
       margin-bottom: 6px;
-      color: var(--gold);
+      color: #fff;
+      font-size: 1.2rem;
     }
 
     .modal .sub {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
     }
 
     .field {
@@ -222,68 +540,207 @@
 
     .field label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-bottom: 6px;
       color: var(--text);
     }
 
     .field input {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #0f0f14;
+      background: var(--bg);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .field input:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--accent);
     }
 
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .error-msg {
-      color: #ff6b6b;
-      font-size: 0.85rem;
-      margin-top: 6px;
+      color: #ff7676;
+      font-size: 0.84rem;
       min-height: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-side-left,
+      .hero-side-right {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">ARCHESTMC</div>
-    <div class="auth-area">
-      <span id="userBadge" class="user-badge hidden"></span>
-      <button id="openLoginBtn" class="btn-gold" type="button">Giriş Yap</button>
-      <button id="logoutBtn" class="btn-outline hidden" type="button">Çıkış</button>
+  <header class="topbar">
+    <div class="nav-left">
+      <a href="#anasayfa" class="brand-link" data-page="anasayfa">ARCHESTMC</a>
+      <button class="nav-btn active" data-page="anasayfa" type="button">Ana Sayfa</button>
+      <button class="nav-btn" data-page="magaza" type="button">Mağaza</button>
+      <button class="nav-btn" data-page="yardim" type="button">Yardım</button>
+      <button class="nav-btn" data-page="yetkili" type="button">Yetkili Başvuru</button>
+      <button class="nav-btn" data-page="tierlist" type="button">Tierlist</button>
+      <button class="nav-btn" data-page="kurallar" type="button">Kurallar</button>
+    </div>
+
+    <div class="nav-right">
+      <span id="userBadge" class="user-pill hidden"></span>
+      <button id="openLoginBtn" class="btn-primary" type="button">Giriş Yap</button>
+      <button id="logoutBtn" class="btn-ghost hidden" type="button">Çıkış</button>
     </div>
   </header>
 
-  <section class="hero">
-    <h1>ArchestMC <span>Mağaza</span></h1>
-    <p>Oyun içi kullanıcı adın ve şifrenle giriş yap; VIP paketleri, kasaları ve kitleri doğrudan hesabına tanımlansın.</p>
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <div class="hero-side-left">
+        <div class="player-head" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span class="eye"></span><span class="pupil"></span><span></span><span></span><span class="eye"></span><span class="pupil"></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span class="mouth"></span><span class="mouth"></span><span class="mouth"></span><span class="mouth"></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <button id="heroLoginBtn" class="hero-login-trigger" type="button">Giriş Yap</button>
+          <div class="server-status" id="heroPlayerText">Hesabına bağlan ve ürün al</div>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="server-emblem">A</div>
+        <div class="server-ip" id="copyIpBtn" title="IP adresini kopyala">PLAY.ARCHESTMC.COM</div>
+        <div class="server-status">ArchestMC Sunucu Ağı</div>
+      </div>
+
+      <div class="hero-side-right">
+        <a class="discord-card" href="#discord" onclick="alert('ArchestMC Discord sunucu bağlantını buraya ekleyebilirsin.'); return false;">
+          <div class="discord-icon">DC</div>
+          <div>
+            <strong>Discord</strong>
+            <span>Katıl</span>
+          </div>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="vip" type="button">VIP Paketler</button>
-    <button class="tab-btn" data-tab="kasalar" type="button">Kasalar</button>
-    <button class="tab-btn" data-tab="kitler" type="button">Kitler</button>
-  </div>
+  <main class="container">
+    <div class="breadcrumb-bar">
+      <div><strong>Ana Sayfa</strong> / <span id="breadcrumbCurrent">Haber</span></div>
+      <div id="activeStoreHint" class="hidden">Kategori: <strong id="activeTabLabel">VIP Paketler</strong></div>
+    </div>
 
-  <main id="productsGrid" class="grid"></main>
+    <!-- ANA SAYFA / HABERLER -->
+    <section id="page-anasayfa">
+      <h2 class="section-title">Haber</h2>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-thumb">ARCHESTMC SEZON</div>
+          <div class="news-body">
+            <div class="date-box">
+              <span class="day">18</span>
+              <span class="month">Ara</span>
+            </div>
+            <div>
+              <h3>ARCHESTMC YENİ SEZON AÇILIYOR</h3>
+              <p>Güncel kitler, kasalar ve VIP avantajlarıyla sunucu mağazası aktif.</p>
+            </div>
+          </div>
+        </article>
 
-  <!-- Giriş Yap Modalı -->
+        <article class="news-card">
+          <div class="news-thumb">KİT &amp; KASA VİTRİNİ</div>
+          <div class="news-body">
+            <div class="date-box">
+              <span class="day">15</span>
+              <span class="month">Ara</span>
+            </div>
+            <div>
+              <h3>13 ÖZEL KİT MAĞAZADA</h3>
+              <p>Rakun Kiti'nden Thor'a kadar tüm kitler ve kasalar Mağaza sekmesinde.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAĞAZA (VIP PAKETLER / KASALAR / KİTLER) -->
+    <section id="page-magaza" class="hidden">
+      <div class="store-header">
+        <h2 class="section-title" style="margin-bottom:0;">ArchestMC Mağaza</h2>
+        <div class="sub-tabs">
+          <button class="sub-tab-btn active" data-tab="vip" type="button">VIP Paketler</button>
+          <button class="sub-tab-btn" data-tab="kasalar" type="button">Kasalar</button>
+          <button class="sub-tab-btn" data-tab="kitler" type="button">Kitler</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <!-- YARDIM -->
+    <section id="page-yardim" class="hidden">
+      <div class="info-box">
+        <h3>Yardım ve Destek</h3>
+        <ul>
+          <li>Mağazadan ürün seçmeden önce oyun içi kullanıcı adın ve şifrenle giriş yap.</li>
+          <li>Satın alma sırasında ödeme notuna oyun içi kullanıcı adının eklendiğinden emin ol.</li>
+          <li>Teslimat veya hesap sorunlarında Discord üzerinden destek talebi açabilirsin.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- YETKİLİ BAŞVURU -->
+    <section id="page-yetkili" class="hidden">
+      <div class="info-box">
+        <h3>Yetkili Başvuru</h3>
+        <p>ArchestMC ekibine katılmak için aktif bir Discord hesabına, sunucu kurallarına hakimiyete ve düzenli çevrimiçi süresine sahip olmalısın. Başvuru formunu Discord duyurularındaki kanal üzerinden iletebilirsin.</p>
+      </div>
+    </section>
+
+    <!-- TIERLIST -->
+    <section id="page-tierlist" class="hidden">
+      <div class="info-box">
+        <h3>ArchestMC Tierlist</h3>
+        <p>Sezonluk oyuncu sıralamaları ve rekabetçi puan tablosu sunucu içi karşılaşmalara göre düzenli olarak güncellenir.</p>
+      </div>
+    </section>
+
+    <!-- KURALLAR -->
+    <section id="page-kurallar" class="hidden">
+      <div class="info-box">
+        <h3>ArchestMC Sunucu Kuralları</h3>
+        <ul>
+          <li>Hile, makro, yetkisiz mod ve oyun açığı kullanımı yasaktır.</li>
+          <li>Sohbette hakaret, spam, reklam ve kişisel veri paylaşımı cezalandırılır.</li>
+          <li>Hesap ve satın alma işlemlerinde sorumluluk kullanıcıya aittir.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- GİRİŞ YAP MODALI -->
   <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal">
-      <h2>Hesaba Giriş Yap</h2>
+      <h2>ArchestMC Giriş</h2>
       <p class="sub">Minecraft kullanıcı adını ve oyun şifreni gir.</p>
       <form id="loginForm">
         <div class="field">
@@ -296,8 +753,8 @@
         </div>
         <div id="loginError" class="error-msg"></div>
         <div class="modal-actions">
-          <button id="cancelLoginBtn" class="btn-outline" type="button">İptal</button>
-          <button class="btn-gold" type="submit">Giriş Yap</button>
+          <button id="cancelLoginBtn" class="btn-ghost" type="button">İptal</button>
+          <button class="btn-primary" type="submit">Giriş Yap</button>
         </div>
       </form>
     </div>
@@ -318,22 +775,22 @@
         { name: "Archest Kasa", price: 50, desc: "Nadir ödüller sunan özel kasa" }
       ],
       kitler: [
-        { name: "Kit 1", price: 20, desc: "1. seviye kit paketi" },
-        { name: "Kit 2", price: 30, desc: "2. seviye kit paketi" },
-        { name: "Kit 3", price: 40, desc: "3. seviye kit paketi" },
-        { name: "Kit 4", price: 50, desc: "4. seviye kit paketi" },
-        { name: "Kit 5", price: 60, desc: "5. seviye kit paketi" },
-        { name: "Kit 6", price: 70, desc: "6. seviye kit paketi" },
-        { name: "Kit 7", price: 80, desc: "7. seviye kit paketi" },
-        { name: "Kit 8", price: 90, desc: "8. seviye kit paketi" },
-        { name: "Kit 9", price: 100, desc: "9. seviye kit paketi" },
-        { name: "Kit 10", price: 110, desc: "10. seviye kit paketi" },
-        { name: "Kit 11", price: 120, desc: "11. seviye kit paketi" },
-        { name: "Kit 12", price: 130, desc: "12. seviye kit paketi" }
+        { name: "Rakun Kiti", price: 20, desc: "1. seviye kit paketi" },
+        { name: "Magma", price: 30, desc: "2. seviye kit paketi" },
+        { name: "Shulker", price: 40, desc: "3. seviye kit paketi" },
+        { name: "Enderman", price: 50, desc: "4. seviye kit paketi" },
+        { name: "Mutlu Ghast", price: 60, desc: "5. seviye kit paketi" },
+        { name: "Wither", price: 70, desc: "6. seviye kit paketi" },
+        { name: "Kaptan Amerika", price: 80, desc: "7. seviye kit paketi" },
+        { name: "Hulk", price: 90, desc: "8. seviye kit paketi" },
+        { name: "Spiderman", price: 100, desc: "9. seviye kit paketi" },
+        { name: "Flash", price: 110, desc: "10. seviye kit paketi" },
+        { name: "Ironman", price: 120, desc: "11. seviye kit paketi" },
+        { name: "Dr Strange", price: 130, desc: "12. seviye kit paketi" },
+        { name: "Thor", price: 140, desc: "13. seviye kit paketi" }
       ]
     };
 
-    // Buraya her ürün için oluşturduğun Shopify ürün linklerini ekleyeceksin
     const SHOPIFY_LINKS = {
       "VIP": "#",
       "VIP+": "#",
@@ -343,11 +800,37 @@
       "Bronz Kasa": "#",
       "Altın Kasa": "#",
       "Archest Kasa": "#",
-      "Kit 1": "#", "Kit 2": "#", "Kit 3": "#", "Kit 4": "#",
-      "Kit 5": "#", "Kit 6": "#", "Kit 7": "#", "Kit 8": "#",
-      "Kit 9": "#", "Kit 10": "#", "Kit 11": "#", "Kit 12": "#"
+      "Rakun Kiti": "#",
+      "Magma": "#",
+      "Shulker": "#",
+      "Enderman": "#",
+      "Mutlu Ghast": "#",
+      "Wither": "#",
+      "Kaptan Amerika": "#",
+      "Hulk": "#",
+      "Spiderman": "#",
+      "Flash": "#",
+      "Ironman": "#",
+      "Dr Strange": "#",
+      "Thor": "#"
     };
 
+    const PAGE_LABELS = {
+      anasayfa: "Haber",
+      magaza: "Mağaza",
+      yardim: "Yardım",
+      yetkili: "Yetkili Başvuru",
+      tierlist: "Tierlist",
+      kurallar: "Kurallar"
+    };
+
+    const TAB_LABELS = {
+      vip: "VIP Paketler",
+      kasalar: "Kasalar",
+      kitler: "Kitler"
+    };
+
+    let activePage = "anasayfa";
     let activeTab = "vip";
     let currentUser = sessionStorage.getItem("archest_mc_user") || "";
 
@@ -359,7 +842,29 @@
     const loginError = document.getElementById("loginError");
     const userBadge = document.getElementById("userBadge");
     const openLoginBtn = document.getElementById("openLoginBtn");
+    const heroLoginBtn = document.getElementById("heroLoginBtn");
+    const heroPlayerText = document.getElementById("heroPlayerText");
     const logoutBtn = document.getElementById("logoutBtn");
+    const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
+    const activeStoreHint = document.getElementById("activeStoreHint");
+    const activeTabLabel = document.getElementById("activeTabLabel");
+
+    function renderPage() {
+      Object.keys(PAGE_LABELS).forEach(pageKey => {
+        const el = document.getElementById("page-" + pageKey);
+        if (el) {
+          el.classList.toggle("hidden", pageKey !== activePage);
+        }
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === activePage);
+      });
+
+      breadcrumbCurrent.textContent = PAGE_LABELS[activePage] || "Haber";
+      activeStoreHint.classList.toggle("hidden", activePage !== "magaza");
+      activeTabLabel.textContent = TAB_LABELS[activeTab] || "VIP Paketler";
+    }
 
     function updateAuthUI() {
       if (currentUser) {
@@ -367,17 +872,21 @@
         userBadge.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
         openLoginBtn.textContent = "Hesap Değiştir";
+        heroLoginBtn.textContent = currentUser;
+        heroPlayerText.textContent = "Giriş yapıldı";
       } else {
         userBadge.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         openLoginBtn.textContent = "Giriş Yap";
+        heroLoginBtn.textContent = "Giriş Yap";
+        heroPlayerText.textContent = "Hesabına bağlan ve ürün al";
       }
     }
 
     function renderProducts() {
       const items = PRODUCTS[activeTab] || [];
       grid.innerHTML = items.map(item => `
-        <article class="card">
+        <article class="product-card">
           <div>
             <h3>${item.name}</h3>
             <p>${item.desc}</p>
@@ -385,7 +894,7 @@
           <div>
             <div class="price">${item.price} TL</div>
             <button
-              class="btn-gold"
+              class="btn-primary"
               style="width: 100%; margin-top: 10px;"
               type="button"
               onclick="handleBuy('${item.name.replace(/'/g, "\\'")}')"
@@ -405,7 +914,6 @@
         return;
       }
 
-      // Seçilen kullanıcı adını ödeme linkine parametre olarak ekler
       const baseUrl = SHOPIFY_LINKS[productName] || "#";
       sessionStorage.setItem("archest_selected_product", productName);
 
@@ -417,22 +925,34 @@
       }
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
+    document.querySelectorAll("[data-page]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        if (el.tagName === "A") e.preventDefault();
+        activePage = el.dataset.page;
+        renderPage();
+      });
+    });
+
+    document.querySelectorAll(".sub-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeTab = btn.dataset.tab;
+        activeTabLabel.textContent = TAB_LABELS[activeTab];
         renderProducts();
       });
     });
 
-    openLoginBtn.addEventListener("click", () => {
+    function openLoginModal() {
       loginError.textContent = "";
       mcUsernameInput.value = currentUser;
       mcPasswordInput.value = "";
       loginModal.classList.remove("hidden");
       mcUsernameInput.focus();
-    });
+    }
+
+    openLoginBtn.addEventListener("click", openLoginModal);
+    heroLoginBtn.addEventListener("click", openLoginModal);
 
     document.getElementById("cancelLoginBtn").addEventListener("click", () => {
       loginModal.classList.add("hidden");
@@ -454,7 +974,6 @@
         return;
       }
 
-      // Şifre alanı boş bırakılmadan girildiğinde oturum açılır; şifre tarayıcıda kalıcı saklanmaz
       currentUser = username;
       sessionStorage.setItem("archest_mc_user", currentUser);
       mcPasswordInput.value = "";
@@ -462,7 +981,13 @@
       updateAuthUI();
     });
 
+    document.getElementById("copyIpBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("PLAY.ARCHESTMC.COM");
+      alert("Sunucu IP adresi kopyalandı: PLAY.ARCHESTMC.COM");
+    });
+
     updateAuthUI();
+    renderPage();
     renderProducts();
   </script>
 </body>
