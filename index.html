@@ -12,7 +12,6 @@
       --accent: #5b6ef5;
       --accent-2: #8c52ff;
       --accent-soft: rgba(91, 110, 245, 0.16);
-      --gold: #f5b700;
       --text: #f3f4f8;
       --muted: #9aa0b4;
       --border: rgba(255, 255, 255, 0.09);
@@ -22,7 +21,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
     }
 
     body {
@@ -40,7 +39,6 @@
       display: none !important;
     }
 
-    /* Üst Menü Çubuğu */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -131,6 +129,7 @@
 
     .btn-primary:hover {
       filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
@@ -143,7 +142,6 @@
       background: #2b2f3d;
     }
 
-    /* Hero / Banner Alanı */
     .hero-banner {
       position: relative;
       min-height: 290px;
@@ -188,22 +186,10 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .player-head span {
-      background: #474d63;
-      border-radius: 1px;
-    }
-
-    .player-head span.eye {
-      background: #fff;
-    }
-
-    .player-head span.pupil {
-      background: #14161f;
-    }
-
-    .player-head span.mouth {
-      background: #2b2628;
-    }
+    .player-head span { background: #474d63; border-radius: 1px; }
+    .player-head span.eye { background: #fff; }
+    .player-head span.pupil { background: #14161f; }
+    .player-head span.mouth { background: #2b2628; }
 
     .hero-login-trigger {
       background: transparent;
@@ -299,7 +285,6 @@
       font-size: 0.95rem;
     }
 
-    /* Ana Konteyner */
     .container {
       max-width: 1160px;
       margin: 0 auto;
@@ -332,7 +317,6 @@
       color: var(--text);
     }
 
-    /* Haberler Grid */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -404,7 +388,6 @@
       line-height: 1.45;
     }
 
-    /* Mağaza Sekmeleri ve Kartları */
     .store-header {
       display: flex;
       justify-content: space-between;
@@ -477,7 +460,13 @@
       color: #8ea0ff;
     }
 
-    /* Bilgi Paneli (Yardım / Yetkili / Tierlist / Kurallar) */
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .info-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -501,7 +490,6 @@
       margin-bottom: 6px;
     }
 
-    /* Giriş Modalı */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -509,8 +497,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 50;
       padding: 16px;
+      z-index: 60;
     }
 
     .modal {
@@ -518,14 +506,14 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       width: 100%;
-      max-width: 390px;
+      max-width: 430px;
       padding: 24px;
     }
 
     .modal h2 {
-      margin-bottom: 6px;
       color: #fff;
       font-size: 1.2rem;
+      margin-bottom: 6px;
     }
 
     .modal .sub {
@@ -560,11 +548,23 @@
       border-color: var(--accent);
     }
 
+    .iban-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
       margin-top: 16px;
+      flex-wrap: wrap;
     }
 
     .error-msg {
@@ -648,7 +648,6 @@
       <div id="activeStoreHint" class="hidden">Kategori: <strong id="activeTabLabel">VIP Paketler</strong></div>
     </div>
 
-    <!-- ANA SAYFA / HABERLER -->
     <section id="page-anasayfa">
       <h2 class="section-title">Haber</h2>
       <div class="news-grid">
@@ -682,7 +681,6 @@
       </div>
     </section>
 
-    <!-- MAĞAZA (VIP PAKETLER / KASALAR / KİTLER) -->
     <section id="page-magaza" class="hidden">
       <div class="store-header">
         <h2 class="section-title" style="margin-bottom:0;">ArchestMC Mağaza</h2>
@@ -696,27 +694,24 @@
       <div id="productsGrid" class="products-grid"></div>
     </section>
 
-    <!-- YARDIM -->
     <section id="page-yardim" class="hidden">
       <div class="info-box">
         <h3>Yardım ve Destek</h3>
         <ul>
           <li>Mağazadan ürün seçmeden önce oyun içi kullanıcı adın ve şifrenle giriş yap.</li>
           <li>Satın alma sırasında ödeme notuna oyun içi kullanıcı adının eklendiğinden emin ol.</li>
-          <li>Teslimat veya hesap sorunlarında Discord üzerinden destek talebi açabilirsin.</li>
+          <li>IBAN/Havale ödemelerinde dekontu Discord ticket kanalına gönder.</li>
         </ul>
       </div>
     </section>
 
-    <!-- YETKİLİ BAŞVURU -->
     <section id="page-yetkili" class="hidden">
       <div class="info-box">
         <h3>Yetkili Başvuru</h3>
-        <p>ArchestMC ekibine katılmak için aktif bir Discord hesabına, sunucu kurallarına hakimiyete ve düzenli çevrimiçi süresine sahip olmalısın. Başvuru formunu Discord duyurularındaki kanal üzerinden iletebilirsin.</p>
+        <p>ArchestMC ekibine katılmak için aktif bir Discord hesabına, sunucu kurallarına hakimiyete ve düzenli çevrimiçi süresine sahip olmalısın.</p>
       </div>
     </section>
 
-    <!-- TIERLIST -->
     <section id="page-tierlist" class="hidden">
       <div class="info-box">
         <h3>ArchestMC Tierlist</h3>
@@ -724,7 +719,6 @@
       </div>
     </section>
 
-    <!-- KURALLAR -->
     <section id="page-kurallar" class="hidden">
       <div class="info-box">
         <h3>ArchestMC Sunucu Kuralları</h3>
@@ -737,19 +731,18 @@
     </section>
   </main>
 
-  <!-- GİRİŞ YAP MODALI -->
   <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal">
       <h2>ArchestMC Giriş</h2>
       <p class="sub">Minecraft kullanıcı adını ve oyun şifreni gir.</p>
       <form id="loginForm">
         <div class="field">
-          <label for="mcUsername">Oyun İsmi</label>
-          <input id="mcUsername" type="text" placeholder="Örn: archestia" autocomplete="username" required />
+          <label for="mcUsername">Kullanıcı Adı</label>
+          <input id="mcUsername" type="text" required autocomplete="username" />
         </div>
         <div class="field">
-          <label for="mcPassword">Oyun Şifresi</label>
-          <input id="mcPassword" type="password" placeholder="Şifreni gir" autocomplete="current-password" required />
+          <label for="mcPassword">Şifre</label>
+          <input id="mcPassword" type="password" required autocomplete="current-password" />
         </div>
         <div id="loginError" class="error-msg"></div>
         <div class="modal-actions">
@@ -760,18 +753,34 @@
     </div>
   </div>
 
+  <div id="ibanModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>IBAN / Havale ile Ödeme</h2>
+      <p class="sub" id="ibanProductInfo">Seçilen ürün</p>
+      <div class="iban-box">
+        <div><strong>Alıcı Adı:</strong> ALICI ADI SOYADI</div>
+        <div><strong>IBAN:</strong> TR00 0000 0000 0000 0000 0000 00</div>
+        <div><strong>Açıklama:</strong> <span id="ibanNoteText">-</span></div>
+      </div>
+      <p class="sub" style="margin-bottom:0;">Gönderimden sonra dekontu Discord ticket üzerinden ilet; onay sonrası Boxpvp hesabına teslim edilir.</p>
+      <div class="modal-actions">
+        <button id="copyIbanBtn" class="btn-ghost" type="button">IBAN Kopyala</button>
+        <button id="closeIbanBtn" class="btn-primary" type="button">Tamam</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PRODUCTS = {
       vip: [
-        { name: "VIP", price: 49, desc: "Aylık temel VIP ayrıcalıkları" },
-        { name: "VIP+", price: 99, desc: "Aylık gelişmiş VIP avantajları" },
-        { name: "MVIP", price: 149, desc: "Aylık özel komutlar ve öncelik" },
-        { name: "MVIP+", price: 199, desc: "Aylık üst düzey sunucu hakları" },
-        { name: "ARCHEST VIP", price: 249, desc: "En yüksek aylık VIP paketi" }
+        { name: "VIP", price: 50, desc: "30 günlük VIP paketi ve 1 adet Kit Kasası anahtarı" },
+        { name: "AVIP", price: 100, desc: "30 günlük AVIP paketi ve 2 adet Kit Kasası anahtarı" },
+        { name: "AVIP+", price: 150, desc: "30 günlük AVIP+ paketi ve 4 adet Kit Kasası anahtarı" },
+        { name: "Sponsor", price: 250, desc: "30 günlük Sponsor paketi ve ekstra ayrıcalıklar" }
       ],
       kasalar: [
-        { name: "Bronz Kasa", price: 20, desc: "Başlangıç seviyesi kasa anahtarı" },
-        { name: "Altın Kasa", price: 35, desc: "Değerli eşya içeren kasa anahtarı" },
+        { name: "Para Kasası", price: 25, desc: "Oyun içi para ödülleri sunan özel kasa" },
+        { name: "Altın Kasa", price: 40, desc: "Değerli eşyalar sunan kasa" },
         { name: "Archest Kasa", price: 50, desc: "Nadir ödüller sunan özel kasa" }
       ],
       kitler: [
@@ -791,13 +800,14 @@
       ]
     };
 
-    const SHOPIFY_LINKS = {
-      "VIP": "#",
-      "VIP+": "#",
-      "MVIP": "#",
-      "MVIP+": "#",
-      "ARCHEST VIP": "#",
-      "Bronz Kasa": "#",
+    const VIP_CATEGORY_URL = "https://archestmcboxmining.craftingstore.net/category/566503";
+
+    const CRAFTINGSTORE_LINKS = {
+      "VIP": VIP_CATEGORY_URL,
+      "AVIP": VIP_CATEGORY_URL,
+      "AVIP+": VIP_CATEGORY_URL,
+      "Sponsor": VIP_CATEGORY_URL,
+      "Para Kasası": "#",
       "Altın Kasa": "#",
       "Archest Kasa": "#",
       "Rakun Kiti": "#",
@@ -848,13 +858,14 @@
     const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
     const activeStoreHint = document.getElementById("activeStoreHint");
     const activeTabLabel = document.getElementById("activeTabLabel");
+    const ibanModal = document.getElementById("ibanModal");
+    const ibanProductInfo = document.getElementById("ibanProductInfo");
+    const ibanNoteText = document.getElementById("ibanNoteText");
 
     function renderPage() {
       Object.keys(PAGE_LABELS).forEach(pageKey => {
         const el = document.getElementById("page-" + pageKey);
-        if (el) {
-          el.classList.toggle("hidden", pageKey !== activePage);
-        }
+        if (el) el.classList.toggle("hidden", pageKey !== activePage);
       });
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -885,44 +896,60 @@
 
     function renderProducts() {
       const items = PRODUCTS[activeTab] || [];
-      grid.innerHTML = items.map(item => `
-        <article class="product-card">
-          <div>
-            <h3>${item.name}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <div>
-            <div class="price">${item.price} TL</div>
-            <button
-              class="btn-primary"
-              style="width: 100%; margin-top: 10px;"
-              type="button"
-              onclick="handleBuy('${item.name.replace(/'/g, "\\'")}')"
-            >
-              Satın Al
-            </button>
-          </div>
-        </article>
-      `).join("");
+      grid.innerHTML = items.map(item => {
+        const safeName = item.name.replace(/'/g, "\\'");
+        return `
+          <article class="product-card">
+            <div>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <div>
+              <div class="price">${item.price} TL</div>
+              <div class="card-actions">
+                <button class="btn-primary" style="width:100%;" type="button" onclick="handleBuy('${safeName}')">
+                  Satın Al
+                </button>
+                <button class="btn-ghost" style="width:100%;" type="button" onclick="openIbanModal('${safeName}', ${item.price})">
+                  IBAN / Havale
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openLoginModal() {
+      loginError.textContent = "";
+      mcUsernameInput.value = currentUser;
+      mcPasswordInput.value = "";
+      loginModal.classList.remove("hidden");
+      mcUsernameInput.focus();
     }
 
     function handleBuy(productName) {
       if (!currentUser) {
-        loginError.textContent = "Önce oyun ismin ve şifrenle giriş yapmalısın.";
-        loginModal.classList.remove("hidden");
-        mcUsernameInput.focus();
+        openLoginModal();
         return;
       }
 
-      const baseUrl = SHOPIFY_LINKS[productName] || "#";
+      const url = CRAFTINGSTORE_LINKS[productName];
       sessionStorage.setItem("archest_selected_product", productName);
 
-      if (baseUrl !== "#") {
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        window.open(`${baseUrl}${sep}note=${encodeURIComponent(currentUser)}`, "_blank");
-      } else {
-        alert(`${currentUser} hesabı için "${productName}" seçildi. Shopify linki bağlandığında ödemeye yönlendirilecek.`);
+      if (!url || url === "#") {
+        alert(productName + " için CraftingStore linki henüz eklenmedi.");
+        return;
       }
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openIbanModal(productName, price) {
+      const player = currentUser || "KullaniciAdi";
+      ibanProductInfo.textContent = `${productName} — ${price} TL`;
+      ibanNoteText.textContent = `${player} - ${productName}`;
+      ibanModal.classList.remove("hidden");
     }
 
     document.querySelectorAll("[data-page]").forEach(el => {
@@ -943,14 +970,6 @@
       });
     });
 
-    function openLoginModal() {
-      loginError.textContent = "";
-      mcUsernameInput.value = currentUser;
-      mcPasswordInput.value = "";
-      loginModal.classList.remove("hidden");
-      mcUsernameInput.focus();
-    }
-
     openLoginBtn.addEventListener("click", openLoginModal);
     heroLoginBtn.addEventListener("click", openLoginModal);
 
@@ -970,7 +989,7 @@
       const password = mcPasswordInput.value;
 
       if (!username || !password) {
-        loginError.textContent = "Hem oyun ismini hem şifreni girmelisin.";
+        loginError.textContent = "Kullanıcı adı ve şifre zorunludur.";
         return;
       }
 
@@ -979,6 +998,15 @@
       mcPasswordInput.value = "";
       loginModal.classList.add("hidden");
       updateAuthUI();
+    });
+
+    document.getElementById("copyIbanBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("TR00 0000 0000 0000 0000 0000 00");
+      alert("IBAN kopyalandı.");
+    });
+
+    document.getElementById("closeIbanBtn").addEventListener("click", () => {
+      ibanModal.classList.add("hidden");
     });
 
     document.getElementById("copyIpBtn").addEventListener("click", () => {
