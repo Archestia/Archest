@@ -460,13 +460,6 @@
       color: #8ea0ff;
     }
 
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
     .info-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -506,7 +499,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       width: 100%;
-      max-width: 430px;
+      max-width: 390px;
       padding: 24px;
     }
 
@@ -548,23 +541,11 @@
       border-color: var(--accent);
     }
 
-    .iban-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
       margin-top: 16px;
-      flex-wrap: wrap;
     }
 
     .error-msg {
@@ -700,7 +681,7 @@
         <ul>
           <li>Mağazadan ürün seçmeden önce oyun içi kullanıcı adın ve şifrenle giriş yap.</li>
           <li>Satın alma sırasında ödeme notuna oyun içi kullanıcı adının eklendiğinden emin ol.</li>
-          <li>IBAN/Havale ödemelerinde dekontu Discord ticket kanalına gönder.</li>
+          <li>Teslimat veya hesap sorunlarında Discord üzerinden destek talebi açabilirsin.</li>
         </ul>
       </div>
     </section>
@@ -750,23 +731,6 @@
           <button class="btn-primary" type="submit">Giriş Yap</button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <div id="ibanModal" class="modal-backdrop hidden">
-    <div class="modal">
-      <h2>IBAN / Havale ile Ödeme</h2>
-      <p class="sub" id="ibanProductInfo">Seçilen ürün</p>
-      <div class="iban-box">
-        <div><strong>Alıcı Adı:</strong> ALICI ADI SOYADI</div>
-        <div><strong>IBAN:</strong> TR00 0000 0000 0000 0000 0000 00</div>
-        <div><strong>Açıklama:</strong> <span id="ibanNoteText">-</span></div>
-      </div>
-      <p class="sub" style="margin-bottom:0;">Gönderimden sonra dekontu Discord ticket üzerinden ilet; onay sonrası Boxpvp hesabına teslim edilir.</p>
-      <div class="modal-actions">
-        <button id="copyIbanBtn" class="btn-ghost" type="button">IBAN Kopyala</button>
-        <button id="closeIbanBtn" class="btn-primary" type="button">Tamam</button>
-      </div>
     </div>
   </div>
 
@@ -858,9 +822,6 @@
     const breadcrumbCurrent = document.getElementById("breadcrumbCurrent");
     const activeStoreHint = document.getElementById("activeStoreHint");
     const activeTabLabel = document.getElementById("activeTabLabel");
-    const ibanModal = document.getElementById("ibanModal");
-    const ibanProductInfo = document.getElementById("ibanProductInfo");
-    const ibanNoteText = document.getElementById("ibanNoteText");
 
     function renderPage() {
       Object.keys(PAGE_LABELS).forEach(pageKey => {
@@ -906,14 +867,9 @@
             </div>
             <div>
               <div class="price">${item.price} TL</div>
-              <div class="card-actions">
-                <button class="btn-primary" style="width:100%;" type="button" onclick="handleBuy('${safeName}')">
-                  Satın Al
-                </button>
-                <button class="btn-ghost" style="width:100%;" type="button" onclick="openIbanModal('${safeName}', ${item.price})">
-                  IBAN / Havale
-                </button>
-              </div>
+              <button class="btn-primary" style="width:100%; margin-top:10px;" type="button" onclick="handleBuy('${safeName}')">
+                Satın Al
+              </button>
             </div>
           </article>
         `;
@@ -943,13 +899,6 @@
       }
 
       window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function openIbanModal(productName, price) {
-      const player = currentUser || "KullaniciAdi";
-      ibanProductInfo.textContent = `${productName} — ${price} TL`;
-      ibanNoteText.textContent = `${player} - ${productName}`;
-      ibanModal.classList.remove("hidden");
     }
 
     document.querySelectorAll("[data-page]").forEach(el => {
@@ -998,15 +947,6 @@
       mcPasswordInput.value = "";
       loginModal.classList.add("hidden");
       updateAuthUI();
-    });
-
-    document.getElementById("copyIbanBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText("TR00 0000 0000 0000 0000 0000 00");
-      alert("IBAN kopyalandı.");
-    });
-
-    document.getElementById("closeIbanBtn").addEventListener("click", () => {
-      ibanModal.classList.add("hidden");
     });
 
     document.getElementById("copyIpBtn").addEventListener("click", () => {
